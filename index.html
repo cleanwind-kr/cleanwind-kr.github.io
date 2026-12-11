@@ -157,6 +157,13 @@ html{scroll-behavior:smooth}
 <span style="font-size:28px;font-weight:900;color:#0A6E8A">150,000원</span>
 </div>
 </div>
+<div style="flex:1 1 280px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<h3 style="margin:0;font-size:24px;font-weight:700">에어컨 무상철거</h3>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">사용하지 않거나 이사·교체로 철거가 필요한 에어컨을 무상으로 철거해 드립니다. 예약 요청서에서 "에어컨 무상철거"를 선택해 주세요.</p>
+<div style="margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">무료</span>
+</div>
+</div>
 <div style="flex:1 1 280px;background:#FFF1F0;border:2px solid #D92D20;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
 <h3 style="margin:0;font-size:24px;font-weight:700">에어컨 AS 신청</h3>
 <p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">잘 안 시원하거나 작동이 이상할 때 AS를 신청하세요. 점검 후 필요한 작업과 비용을 안내해 드립니다. 예약 요청서에서 "에어컨 AS 신청"을 선택해 주세요.</p>
@@ -327,6 +334,7 @@ html{scroll-behavior:smooth}
 <option value="벽걸이">벽걸이 에어컨</option>
 <option value="투인원">투인원 에어컨</option>
 <option value="시스템">시스템 에어컨</option>
+<option value="에어컨 무상철거">에어컨 무상철거</option>
 <option value="드럼세탁기">드럼세탁기</option>
 <option value="통돌이세탁기">통돌이세탁기</option>
 <option value="공기청정기">공기청정기</option>
@@ -508,7 +516,7 @@ this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스�
 }
 renderVals() {
 const st = this.state;
-const unit = { '벽걸이': 100000, '스탠드': 150000, '투인원': 220000, '시스템': 100000, '에어컨 냉매 충전': 150000, '드럼세탁기': 200000, '통돌이세탁기': 100000, '공기청정기': 100000, '건조기': 150000, '매트리스케어': 50000, '매트리스케어 1회 무상체험': 0 }[st.type];
+const unit = { '벽걸이': 100000, '스탠드': 150000, '투인원': 220000, '시스템': 100000, '에어컨 무상철거': 0, '에어컨 냉매 충전': 150000, '드럼세탁기': 200000, '통돌이세탁기': 100000, '공기청정기': 100000, '건조기': 150000, '매트리스케어': 50000, '매트리스케어 1회 무상체험': 0 }[st.type];
 const n = { '1대': 1, '2대': 2, '3대': 3 }[st.count];
 const isAS = st.mode === 'AS';
 const isEdu = st.mode === '교육';
@@ -516,7 +524,7 @@ const isClean = st.mode === '세척';
 const isDryer = isClean && (st.type === '건조기' || st.type === '드럼세탁기');
 const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
 const isGas = isAS && st.symptom === '냉매 충전';
-const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? '무료 (1회 무상체험)' : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
+const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? (st.type === '에어컨 무상철거' ? '무료 (무상철거)' : '무료 (1회 무상체험)') : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
 const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '거주 지역: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '요청사항: ' + (st.mMemo || '없음')].join('\n');
 const lines = isEdu ? [
 '[가전세척 교육 상담 요청]',
