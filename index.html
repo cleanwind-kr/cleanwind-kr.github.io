@@ -471,7 +471,7 @@ html{scroll-behavior:smooth}
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">연락처<input type="tel" autocomplete="tel" placeholder="010-0000-0000" data-on-input="setMPhone" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">거주 지역<input type="text" placeholder="예) 화순읍 ○○아파트" data-on-input="setMArea" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">주소<input type="text" placeholder="예) 화순읍 ○○로 123 (○○아파트)" data-on-input="setMArea" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">연락 가능 시간
 <select data-on-change="setMTime" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
 <option value="상관없음">상관없음</option>
@@ -526,7 +526,7 @@ const isDryer = isClean && (st.type === '건조기' || st.type === '드럼세탁
 const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
 const isGas = isAS && st.symptom === '냉매 충전';
 const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? (st.type === '에어컨 무상철거' ? '무료 (무상철거)' : '무료 (1회 무상체험)') : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
-const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '거주 지역: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '요청사항: ' + (st.mMemo || '없음')].join('\n');
+const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '주소: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '요청사항: ' + (st.mMemo || '없음')].join('\n');
 const lines = isEdu ? [
 '[가전세척 교육 상담 요청]',
 '이름: ' + st.name,
