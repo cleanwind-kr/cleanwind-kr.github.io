@@ -433,12 +433,15 @@ html{scroll-behavior:smooth}
 <div data-if="showError" style="display:none">
 <p style="margin:0;font-size:15px;font-weight:700;color:#B42318">이름과 연락처를 입력해 주세요.</p>
 </div>
-<button type="button" data-on-click="submit" style="font-family:inherit;font-size:18px;font-weight:700;color:#ffffff;background:#0A6E8A;border:0;border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer">예약 요청 문자 만들기</button>
+<button type="button" data-on-click="submit" style="font-family:inherit;font-size:18px;font-weight:700;color:#ffffff;background:#0A6E8A;border:0;border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer">작성 내용 문자로 바로 보내기</button>
 <div data-if="done" style="display:none">
 <div style="background:#ffffff;border:2px solid #0A6E8A;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
 <span style="font-size:15px;font-weight:700;color:#0A6E8A">아래 내용을 010-4117-5900로 문자 보내주세요</span>
 <div style="white-space:pre-line;font-size:16px;line-height:1.7"><span data-text="summary"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a data-href="smsHref" href="sms:010-4117-5900" style="text-decoration:none;font-family:inherit;font-size:16px;font-weight:900;color:#ffffff;background:#0A6E8A;border:2px solid #0A6E8A;border-radius:10px;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center">💬 문자로 바로 보내기</a>
 <button type="button" data-on-click="copy" style="align-self:flex-start;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:10px;min-height:44px;padding:0 20px;cursor:pointer"><span data-text="copyLabel">내용 복사하기</span></button>
+</div>
 </div>
 </div>
 </div>
@@ -472,12 +475,15 @@ html{scroll-behavior:smooth}
 <div data-if="mShowError" style="display:none">
 <p style="margin:0;font-size:15px;font-weight:700;color:#B42318">이름과 연락처를 입력해 주세요.</p>
 </div>
-<button type="button" data-on-click="mSubmit" style="font-family:inherit;font-size:18px;font-weight:700;color:#ffffff;background:#0A6E8A;border:0;border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer">무상체험 신청 문자 만들기</button>
+<button type="button" data-on-click="mSubmit" style="font-family:inherit;font-size:18px;font-weight:700;color:#ffffff;background:#0A6E8A;border:0;border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer">무상체험 문자로 바로 보내기</button>
 <div data-if="mDone" style="display:none">
 <div style="background:#ffffff;border:2px solid #0A6E8A;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px">
 <span style="font-size:15px;font-weight:700;color:#0A6E8A">아래 내용을 010-4117-5900로 문자 보내주세요</span>
 <div style="white-space:pre-line;font-size:16px;line-height:1.7"><span data-text="mSummary"></span></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a data-href="mSmsHref" href="sms:010-4117-5900" style="text-decoration:none;font-family:inherit;font-size:16px;font-weight:900;color:#ffffff;background:#0A6E8A;border:2px solid #0A6E8A;border-radius:10px;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center">💬 문자로 바로 보내기</a>
 <button type="button" data-on-click="mCopy" style="align-self:flex-start;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:10px;min-height:44px;padding:0 20px;cursor:pointer"><span data-text="mCopyLabel">내용 복사하기</span></button>
+</div>
 </div>
 </div>
 </div>
@@ -549,6 +555,7 @@ setMMemo: (e) => this.setState({ mMemo: e.target.value, mDone: false }),
 mSubmit: () => {
 const ok = st.mName.trim() !== '' && st.mPhone.trim() !== '';
 this.setState({ mError: !ok, mDone: ok, mCopied: false });
+if (ok) window.location.href = 'sms:010-4117-5900?body=' + encodeURIComponent(mText);
 },
 mCopy: () => {
 try {
@@ -583,6 +590,7 @@ setMemo: (e) => this.setState({ memo: e.target.value, done: false }),
 submit: () => {
 const ok = st.name.trim() !== '' && st.phone.trim() !== '';
 this.setState({ error: !ok, done: ok, copied: false });
+if (ok) window.location.href = 'sms:010-4117-5900?body=' + encodeURIComponent(text);
 },
 copy: () => {
 try {
@@ -617,6 +625,8 @@ noYt: false,
 showClean: isClean,
 done: st.done,
 summary: text,
+smsHref: 'sms:010-4117-5900?body=' + encodeURIComponent(text),
+mSmsHref: 'sms:010-4117-5900?body=' + encodeURIComponent(mText),
 copyLabel: st.copied ? '복사됐어요' : '내용 복사하기'
 };
 }
@@ -627,6 +637,7 @@ function dcRender(){
   const v = dc.renderVals();
   document.querySelectorAll('[data-if]').forEach(el => { el.style.display = v[el.dataset.if] ? 'contents' : 'none'; });
   document.querySelectorAll('[data-text]').forEach(el => { const t = String(v[el.dataset.text] ?? ''); if (el.textContent !== t) el.textContent = t; });
+  document.querySelectorAll('[data-href]').forEach(el => { const h = String(v[el.dataset.href] ?? ''); if (h && el.getAttribute('href') !== h) el.setAttribute('href', h); });
   document.querySelectorAll('[data-for]').forEach(el => {
     const list = v[el.dataset.for] || [];
     el.innerHTML = '';
