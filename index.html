@@ -248,6 +248,7 @@ html{scroll-behavior:smooth}
 <h3 style="margin:0;font-size:20px">세척교육장에서 배우고 셀프로 청소해 보세요</h3>
 <p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">세척교육장에서 에어컨 및 기타 생활가전 세척 교육을 받고, 직접 셀프로 청소해 보세요. 교육 문의는 아래 연락처로 주세요.</p>
 <p style="margin:0;font-size:16px;font-weight:700;color:#0B2A36">세척교육장 주소: 전남광주통합특별시 화순군 화순읍 칠충로 116</p>
+<a href="#contact" data-on-click="setModeEdu" style="margin-top:8px;align-self:flex-start;text-decoration:none;font-size:15px;font-weight:900;color:#ffffff;background:#0A6E8A;padding:10px 18px;border-radius:10px">에어컨 세척 교육 상담 신청 ›</a>
 </div>
 </div>
 </section>
@@ -276,15 +277,24 @@ html{scroll-behavior:smooth}
 <div style="flex:1 1 440px;background:#F4FAFC;color:#0B2A36;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
 <h3 style="margin:0;font-size:24px;font-weight:900">예약 요청서</h3>
 <div data-if="showClean" style="display:contents">
-<div style="display:flex;gap:10px">
-<button type="button" data-on-click="setModeClean" style="flex:1;font-family:inherit;font-size:17px;font-weight:900;color:#ffffff;background:#0A6E8A;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 예약</button>
-<button type="button" data-on-click="setModeAS" style="flex:1;font-family:inherit;font-size:17px;font-weight:700;color:#D92D20;background:#ffffff;border:2px solid #D92D20;border-radius:12px;min-height:52px;cursor:pointer">AS 예약</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" data-on-click="setModeClean" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:900;color:#ffffff;background:#0A6E8A;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 예약</button>
+<button type="button" data-on-click="setModeAS" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#D92D20;background:#ffffff;border:2px solid #D92D20;border-radius:12px;min-height:52px;cursor:pointer">AS 예약</button>
+<button type="button" data-on-click="setModeEdu" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 교육</button>
 </div>
 </div>
 <div data-if="showAS" style="display:none">
-<div style="display:flex;gap:10px">
-<button type="button" data-on-click="setModeClean" style="flex:1;font-family:inherit;font-size:17px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 예약</button>
-<button type="button" data-on-click="setModeAS" style="flex:1;font-family:inherit;font-size:17px;font-weight:900;color:#ffffff;background:#D92D20;border:2px solid #D92D20;border-radius:12px;min-height:52px;cursor:pointer">AS 예약</button>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" data-on-click="setModeClean" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 예약</button>
+<button type="button" data-on-click="setModeAS" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:900;color:#ffffff;background:#D92D20;border:2px solid #D92D20;border-radius:12px;min-height:52px;cursor:pointer">AS 예약</button>
+<button type="button" data-on-click="setModeEdu" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 교육</button>
+</div>
+</div>
+<div data-if="showEdu" style="display:none">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" data-on-click="setModeClean" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#0A6E8A;background:#ffffff;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 예약</button>
+<button type="button" data-on-click="setModeAS" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:700;color:#D92D20;background:#ffffff;border:2px solid #D92D20;border-radius:12px;min-height:52px;cursor:pointer">AS 예약</button>
+<button type="button" data-on-click="setModeEdu" style="flex:1;min-width:96px;font-family:inherit;font-size:16px;font-weight:900;color:#ffffff;background:#0A6E8A;border:2px solid #0A6E8A;border-radius:12px;min-height:52px;cursor:pointer">세척 교육</button>
 </div>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
@@ -326,6 +336,7 @@ html{scroll-behavior:smooth}
 <option value="종류 섞임">여러 종류</option>
 </select></label>
 </div>
+<div data-if="showNotEdu" style="display:contents">
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">대수
 <select data-on-change="setCount" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
 <option value="1대">1대</option>
@@ -334,6 +345,24 @@ html{scroll-behavior:smooth}
 <option value="4대 이상">4대 이상</option>
 </select></label>
 </div>
+<div data-if="showEdu" style="display:none">
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">교육 과정
+<select data-on-change="setEduCourse" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
+<option value="원데이 체험 · 기초 과정">원데이 체험 · 기초 과정</option>
+<option value="에어컨 분해 세척 실무 과정">에어컨 분해 세척 실무 과정</option>
+<option value="창업 풀패키지 (장비·현장 포함)">창업 풀패키지 (장비·현장 포함)</option>
+<option value="일정 · 수강료 상담">일정 · 수강료 상담</option>
+</select></label>
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">희망 교육 시기
+<select data-on-change="setEduSchedule" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
+<option value="협의">협의</option>
+<option value="평일">평일</option>
+<option value="주말">주말</option>
+<option value="빠른 시일 내">빠른 시일 내</option>
+</select></label>
+</div>
+</div>
+<div data-if="showNotEdu" style="display:contents">
 <div style="display:flex;flex-wrap:wrap;gap:16px">
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">희망 날짜<input type="date" data-on-input="setDate" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">희망 시간
@@ -342,6 +371,7 @@ html{scroll-behavior:smooth}
 <option value="오전">오전</option>
 <option value="오후">오후</option>
 </select></label>
+</div>
 </div>
 <div data-if="showOutdoor" style="display:contents">
 <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">실외기 위치
@@ -352,6 +382,7 @@ html{scroll-behavior:smooth}
 <option value="실외 외벽">실외 외벽</option>
 </select></label>
 </div>
+<div data-if="showNotEdu" style="display:contents">
 <div style="display:flex;flex-direction:column;gap:8px">
 <label for="ac-photos" style="font-size:15px;font-weight:700;color:#0B2A36">에어컨 위치 사진 (최대 3장)</label>
 <input id="ac-photos" type="file" accept="image/*" multiple data-on-change="setPhotos" style="width:100%;box-sizing:border-box;font-size:15px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:10px 12px">
@@ -361,6 +392,7 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <span style="font-size:14px;line-height:1.5;color:#4C6C79">사진은 이 화면에서 전송되지 않아요. 예약 문자를 보내실 때 사진도 함께 첨부해 주세요.</span>
+</div>
 </div>
 <div data-if="showOdPhoto" style="display:none">
 <div style="display:flex;flex-direction:column;gap:8px;background:#E3F3F8;border-radius:12px;padding:16px">
@@ -390,9 +422,11 @@ html{scroll-behavior:smooth}
 <label style="display:flex;align-items:center;gap:12px;min-height:44px;font-size:16px;font-weight:500;color:#0B2A36"><input type="checkbox" data-on-change="setGas" style="width:22px;height:22px;flex:none">냉매 충전 (+150,000원)</label>
 </div>
 </div>
+<div data-if="showNotEdu" style="display:contents">
 <div style="background:#E3F3F8;border-radius:12px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
 <span style="font-size:15px;font-weight:700;color:#0B2A36">예상 금액</span>
 <span style="font-size:26px;font-weight:900;color:#0A6E8A"><span data-text="priceText">150,000원</span></span>
+</div>
 </div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700">주소·요청사항
 <textarea rows="3" placeholder="예) 광주 ○○구 ○○아파트, 곰팡이 냄새가 심해요" data-on-input="setMemo" style="width:100%;box-sizing:border-box;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:12px 14px;resize:vertical"></textarea></label>
@@ -464,19 +498,28 @@ class DCLogic { constructor(props){ this.props = props || {}; } setState(p){ Obj
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
+this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', eduCourse: '원데이 체험 · 기초 과정', eduSchedule: '협의', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
 }
 renderVals() {
 const st = this.state;
 const unit = { '벽걸이': 100000, '스탠드': 150000, '투인원': 220000, '시스템': 100000, '에어컨 냉매 충전': 150000, '드럼세탁기': 200000, '통돌이세탁기': 100000, '공기청정기': 100000, '건조기': 150000, '매트리스케어': 50000, '매트리스케어 1회 무상체험': 0 }[st.type];
 const n = { '1대': 1, '2대': 2, '3대': 3 }[st.count];
 const isAS = st.mode === 'AS';
-const isDryer = !isAS && (st.type === '건조기' || st.type === '드럼세탁기');
-const isAC = !isAS && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
+const isEdu = st.mode === '교육';
+const isClean = st.mode === '세척';
+const isDryer = isClean && (st.type === '건조기' || st.type === '드럼세탁기');
+const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
 const isGas = isAS && st.symptom === '냉매 충전';
 const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? '무료 (1회 무상체험)' : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
 const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '거주 지역: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '요청사항: ' + (st.mMemo || '없음')].join('\n');
-const lines = [
+const lines = isEdu ? [
+'[세척 교육 상담 요청]',
+'이름: ' + st.name,
+'연락처: ' + st.phone,
+'교육 과정: ' + st.eduCourse,
+'희망 교육 시기: ' + st.eduSchedule,
+'문의 내용: ' + (st.memo || '없음')
+] : [
 (isAS ? '[AS 예약 요청]' : '[세척 예약 요청]'),
 '이름: ' + st.name,
 '연락처: ' + st.phone,
@@ -528,6 +571,9 @@ this.setState({ photos: files.map((f) => ({ url: URL.createObjectURL(f) })), don
 setStack: (e) => this.setState({ stack: e.target.value, done: false }),
 setModeClean: () => this.setState({ mode: '세척', stack: '1단', done: false }),
 setModeAS: () => this.setState({ mode: 'AS', stack: '1단', done: false }),
+setModeEdu: () => this.setState({ mode: '교육', stack: '1단', done: false }),
+setEduCourse: (e) => this.setState({ eduCourse: e.target.value, done: false }),
+setEduSchedule: (e) => this.setState({ eduSchedule: e.target.value, done: false }),
 setAcType: (e) => this.setState({ acType: e.target.value, done: false }),
 setSymptom: (e) => this.setState({ symptom: e.target.value, done: false }),
 setFree: (e) => this.setState({ free: e.target.checked, done: false }),
@@ -562,11 +608,13 @@ hasOdPhotos: st.odPhotos.length > 0,
 showOdPhoto: isGas || isAS || (isAC && st.gas),
 showOutdoor: isAC || isGas || isAS,
 showAS: isAS,
+showEdu: isEdu,
+showNotEdu: !isEdu,
 showDryer: isDryer,
 ytUrl: 'https://www.youtube.com/@%EA%B9%A8%EB%81%97%ED%95%9C%EB%B0%94%EB%9E%8C',
 hasYt: true,
 noYt: false,
-showClean: !isAS,
+showClean: isClean,
 done: st.done,
 summary: text,
 copyLabel: st.copied ? '복사됐어요' : '내용 복사하기'
