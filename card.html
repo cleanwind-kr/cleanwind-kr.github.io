@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>깨끗한바람 (에어컨의 모든것) | 대표 임근수 모바일 명함</title>
+  <meta name="description" content="광주·화순 에어컨 세척, A/S, 가전세척 교육 전문 깨끗한바람 대표 임근수 모바일 명함. 24시간 상담 010-4117-5900." />
+  <meta property="og:title" content="깨끗한바람 (에어컨의 모든것) · 대표 임근수" />
+  <meta property="og:description" content="에어컨 분해세척 · A/S · 가전세척 교육 · 세탁기 · 매트리스 케어 | 010-4117-5900" />
+  <meta property="og:url" content="https://cleanwind-kr.github.io/card.html" />
+  <style>
+    :root {
+      --teal: #0A6E8A;
+      --dark: #0B2A36;
+      --muted: #4C6C79;
+      --bg: #F2F8FA;
+      --surface: #FFFFFF;
+      --border: #CBE3EC;
+      --kakao: #FEE500;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px 40px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 440px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 36px rgba(10, 110, 138, 0.12);
+    }
+    .header {
+      background: linear-gradient(145deg, #0A6E8A 0%, #075368 100%);
+      color: #FFFFFF;
+      padding: 32px 24px 36px;
+      text-align: center;
+    }
+    .header .tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #C7ECF7;
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .header .sub {
+      margin: 6px 0 0;
+      font-size: 16px;
+      color: #E3F3F8;
+      font-weight: 600;
+    }
+    .body {
+      padding: 24px 20px 28px;
+    }
+    .person {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #E5F1F5;
+      margin-bottom: 18px;
+    }
+    .person .role {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .person .name {
+      margin: 4px 0 6px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .person .hours {
+      font-size: 14px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 14px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      border: 0;
+      transition: transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+    .btn-outline {
+      background: #F4FAFC;
+      color: var(--teal);
+      border: 1.5px solid var(--border);
+    }
+    .btn-kakao {
+      grid-column: 1 / -1;
+      background: var(--kakao);
+      color: #191919;
+    }
+    .btn-web {
+      grid-column: 1 / -1;
+      background: var(--dark);
+      color: #FFFFFF;
+    }
+    .btn-save {
+      grid-column: 1 / -1;
+      background: #FFFFFF;
+      color: var(--dark);
+      border: 1.5px solid var(--dark);
+    }
+    .services {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .svc {
+      background: #F7FBFD;
+      border: 1px solid #E3F0F5;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .svc strong {
+      display: block;
+      font-size: 15px;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+    .svc span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .info-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: #F4FAFC;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      text-align: center;
+    }
+    .info-box strong {
+      color: var(--dark);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .links-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .links-row a {
+      color: var(--teal);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <span class="tag">에어컨 세척 · A/S · 가전세척 교육</span>
+        <h1>깨끗한바람</h1>
+        <p class="sub">(에어컨의 모든것)</p>
+      </div>
+
+      <div class="body">
+        <div class="person">
+          <div class="role">대표</div>
+          <div class="name">임 근 수</div>
+          <div class="hours">24시간 전화·문자 상담 · 010-4117-5900</div>
+        </div>
+
+        <div class="actions">
+          <a href="tel:01041175900" class="btn btn-primary">📞 전화 걸기</a>
+          <a href="sms:01041175900" class="btn btn-outline">💬 문자 보내기</a>
+          <a href="https://open.kakao.com/o/gw0HeZFh" target="_blank" rel="noopener" class="btn btn-kakao">💬 카카오톡 오픈채팅 (예약 시 1만원 할인)</a>
+          <a href="https://cleanwind-kr.github.io/" class="btn btn-web">🌐 홈페이지 · 견적/예약 바로가기</a>
+          <button type="button" id="saveVcfBtn" class="btn btn-save">📇 내 폰 연락처에 저장하기</button>
+        </div>
+
+        <div class="services">
+          <div class="svc">
+            <strong>에어컨 완전 분해 세척</strong>
+            <span>벽걸이 · 스탠드 · 투인원 · 시스템 에어컨</span>
+          </div>
+          <div class="svc">
+            <strong>에어컨 A/S · 냉매 충전</strong>
+            <span>간단점검 · 누수 · 소음 · 고장 수리</span>
+          </div>
+          <div class="svc">
+            <strong>가전세척 교육 · 창업</strong>
+            <span>실무 분해 실습 및 창업 노하우 안내</span>
+          </div>
+          <div class="svc">
+            <strong>생활가전 · 매트리스 케어</strong>
+            <span>통돌이 · 드럼세탁기 · 매트리스 무상체험</span>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>광주광역시 · 전남 화순군 전지역</strong>
+          세척교육장: 전남 화순군 화순읍 칠충로 116
+        </div>
+
+        <div class="links-row">
+          <a href="https://www.youtube.com/@%EA%B9%A8%EB%81%97%ED%95%9C%EB%B0%94%EB%9E%8C" target="_blank" rel="noopener">▶ 유튜브 세척영상</a>
+          <a href="https://cleanwind-kr.github.io/#contact">📝 온라인 예약 요청</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('saveVcfBtn').addEventListener('click', function () {
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:임;근수;;;',
+        'FN:임근수 (깨끗한바람)',
+        'ORG:깨끗한바람 (에어컨의 모든것)',
+        'TITLE:대표',
+        'TEL;TYPE=CELL:010-4117-5900',
+        'URL:https://cleanwind-kr.github.io/',
+        'ADR;TYPE=WORK:;;화순읍 칠충로 116;화순군;전라남도;;KR',
+        'NOTE:에어컨 세척 · A/S · 가전세척 교육 · 세탁기 · 매트리스 케어',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '깨끗한바람_임근수.vcf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  </script>
+</body>
+</html>
