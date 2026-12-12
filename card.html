@@ -134,6 +134,12 @@
       background: var(--dark);
       color: #FFFFFF;
     }
+    .btn-mattress {
+      grid-column: 1 / -1;
+      background: #E0F2FE;
+      color: #0369A1;
+      border: 1.5px solid #BAE6FD;
+    }
     .btn-save {
       grid-column: 1 / -1;
       background: #FFFFFF;
@@ -217,8 +223,9 @@
           <a href="sms:01041175900" class="btn btn-outline">💬 문자 보내기</a>
           <a href="https://open.kakao.com/o/gw0HeZFh" target="_blank" rel="noopener" class="btn btn-kakao">💬 카카오톡 오픈채팅 (예약 시 1만원 할인)</a>
           <a href="https://cleanwind-kr.github.io/" class="btn btn-web">🌐 홈페이지 · 견적/예약 바로가기</a>
+          <a href="https://cleanwind-kr.github.io/#mattress" class="btn btn-mattress">🛏️ 매트리스케어 무료체험 신청하기</a>
           <button type="button" id="saveVcfBtn" class="btn btn-save">📇 내 폰 연락처에 저장하기</button>
-          <button type="button" id="shareCardBtn" class="btn btn-share">🔗 지인에게 공유하기 (카톡 · 문자)</button>
+          <a href="sms:?body=%EA%B9%A8%EB%81%97%ED%95%9C%20%EB%B0%94%EB%9E%8C%20%28%EC%97%90%EC%96%B4%EC%BB%A8%EC%9D%98%20%EB%AA%A8%EB%93%A0%20%EA%B2%83%29%20%EB%8C%80%ED%91%9C%20%EC%9E%84%EA%B7%BC%EC%88%98%20%EB%AA%A8%EB%B0%94%EC%9D%BC%20%EB%AA%85%ED%95%A8%EC%9D%B4%EC%97%90%EC%9A%94%21%0A%EA%B4%91%EC%A3%BC%C2%B7%ED%99%94%EC%88%9C%20%EC%97%90%EC%96%B4%EC%BB%A8%20%EC%84%B8%EC%B2%99%20%EB%B0%8F%20A%2FS%20%C2%B7%20%EA%B0%80%EC%A0%84%EC%84%B8%EC%B2%99%20%EA%B5%90%EC%9C%A1%0A%EB%AC%B8%EC%9D%98%3A%20010-4117-5900%0Ahttps%3A%2F%2Fcleanwind-kr.github.io%2Fcard.html" class="btn btn-share">💬 지인에게 문자로 공유하기</a>
         </div>
 
         <div class="services">
@@ -278,69 +285,6 @@
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
-
-    document.getElementById('shareCardBtn').addEventListener('click', function () {
-      const btn = this;
-      const title = '깨끗한 바람 (에어컨의 모든 것) · 대표 임근수 명함';
-      const url = 'https://cleanwind-kr.github.io/card.html';
-      const text = '깨끗한 바람 (에어컨의 모든 것) 대표 임근수 모바일 명함이에요!\n광주·화순 에어컨 세척 및 A/S · 가전세척 교육\n문의: 010-4117-5900';
-      const full = text + '\n' + url;
-      if (navigator.share) {
-        navigator.share({ title: title, text: text, url: url }).catch(function (err) {
-          if (err && err.name === 'AbortError') return;
-          fallbackCardShare(btn, full);
-        });
-      } else {
-        fallbackCardShare(btn, full);
-      }
-    });
-
-    function fallbackCardShare(btn, full) {
-      openShareSheet(full);
-    }
-    function openShareSheet(full) {
-      var prev = document.getElementById('cwShareModal');
-      if (prev) prev.remove();
-      var ov = document.createElement('div');
-      ov.id = 'cwShareModal';
-      ov.style.cssText = 'position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
-      ov.innerHTML =
-        '<div style="background:#fff;border-radius:18px;max-width:340px;width:100%;padding:22px 20px;box-shadow:0 16px 40px rgba(0,0,0,.22);text-align:center;font-family:inherit;">' +
-          '<div style="font-size:17px;font-weight:800;color:#0f172a;margin-bottom:6px;">어디로 공유할까요?</div>' +
-          '<div style="font-size:13px;color:#64748b;margin-bottom:16px;line-height:1.45;">원하시는 방법을 선택해 주세요.</div>' +
-          '<a id="cwSmsLink" style="display:block;width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;background:#0d9488;color:#fff;font-size:15px;font-weight:700;text-decoration:none;margin-bottom:10px;">💬 문자로 바로 보내기</a>' +
-          '<button type="button" id="cwKakaoCopyBtn" style="display:block;width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;background:#fee500;color:#191600;border:none;font-size:15px;font-weight:700;cursor:pointer;margin-bottom:12px;">💛 카카오톡용 문구·링크 복사</button>' +
-          '<div id="cwCopyMsg" style="font-size:12px;color:#0d9488;font-weight:700;min-height:16px;margin-bottom:10px;"></div>' +
-          '<div style="font-size:11.5px;color:#94a3b8;line-height:1.4;margin-bottom:14px;">크롬·삼성 인터넷으로 여시면 카톡·문자 선택창이 바로 뜹니다.</div>' +
-          '<button type="button" id="cwCloseModal" style="background:#f1f5f9;color:#475569;border:none;border-radius:10px;padding:9px 20px;font-size:13px;font-weight:700;cursor:pointer;">닫기</button>' +
-        '</div>';
-      document.body.appendChild(ov);
-      ov.querySelector('#cwSmsLink').setAttribute('href', 'sms:?body=' + encodeURIComponent(full));
-      ov.querySelector('#cwKakaoCopyBtn').addEventListener('click', function () {
-        var msg = ov.querySelector('#cwCopyMsg');
-        var done = function () { msg.textContent = '✅ 복사됐어요! 카톡방에 붙여넣기 해주세요.'; };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(full).then(done).catch(function () { copyFallbackText(full, done); });
-        } else {
-          copyFallbackText(full, done);
-        }
-      });
-      ov.querySelector('#cwCloseModal').addEventListener('click', function () { ov.remove(); });
-      ov.addEventListener('click', function (e) { if (e.target === ov) ov.remove(); });
-    }
-    function copyFallbackText(str, cb) {
-      try {
-        var ta = document.createElement('textarea');
-        ta.value = str;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-        cb();
-      } catch (e) {}
-    }
   </script>
 </body>
 </html>
