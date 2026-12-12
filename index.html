@@ -745,6 +745,15 @@ function shareMattress(btn) {
     fallbackShare(btn, full);
   }
 }
+(function(){
+  try {
+    var m = new URLSearchParams(window.location.search).get('mode');
+    if (m === 'as') {
+      var btn = document.querySelector('[data-on-click="setModeAS"]');
+      if (btn) btn.click();
+    }
+  } catch (e) {}
+})();
 </script>
 </body>
 </html>
