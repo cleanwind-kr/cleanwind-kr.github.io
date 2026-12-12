@@ -464,6 +464,7 @@ html{scroll-behavior:smooth}
 <span style="align-self:flex-start;font-size:15px;font-weight:700;color:#0A6E8A;background:#E3F3F8;padding:6px 14px;border-radius:999px">매트리스케어</span>
 <h2 style="margin:0;font-size:36px;font-weight:900">매트리스케어 무상체험 신청</h2>
 <p style="margin:0;font-size:18px;line-height:1.7;color:#35505C">무상체험을 원하시면 신청서를 작성해 주세요. 신청 내용을 문자로 보내주시면 확인 후 연락드립니다.</p>
+<button type="button" onclick="shareMattress(this)" style="align-self:flex-start;cursor:pointer;font-family:inherit;font-size:16px;font-weight:800;color:#ffffff;background:#0D9488;border:none;padding:13px 22px;border-radius:12px;margin-top:4px">🛏️ 매트리스 무상케어 친구에게 공유하기 (카톡 · 문자)</button>
 </div>
 <div style="flex:1 1 440px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
 <h3 style="margin:0;font-size:24px;font-weight:900">무상체험 신청서</h3>
@@ -695,6 +696,20 @@ function fallbackShare(btn, full) {
     });
   } else {
     window.location.href = 'sms:?body=' + encodeURIComponent(full);
+  }
+}
+function shareMattress(btn) {
+  var title = '깨끗한 바람 · 매트리스케어 무상체험';
+  var url = 'https://cleanwind-kr.github.io/#mattress';
+  var text = '매트리스케어 무상체험 이벤트 추천해요!\n깨끗한 바람 (에어컨의 모든 것) · 광주·화순\n문의: 010-4117-5900';
+  var full = text + '\n' + url;
+  if (navigator.share) {
+    navigator.share({ title: title, text: text, url: url }).catch(function(err) {
+      if (err && err.name === 'AbortError') return;
+      fallbackShare(btn, full);
+    });
+  } else {
+    fallbackShare(btn, full);
   }
 }
 </script>
