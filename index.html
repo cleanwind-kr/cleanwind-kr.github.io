@@ -329,6 +329,7 @@ html{scroll-behavior:smooth}
 <option value="기타">기타 (요청사항에 적어주세요)</option>
 </select></label>
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">모델명 (선택)<input type="text" placeholder="예) AF17B7934WZS (모르시면 비워두세요)" data-on-input="setModelName" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">에러코드 (선택)<input type="text" placeholder="예) C101, CH05, E1 (모르시면 비워두세요)" data-on-input="setErrorCode" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
 </div>
 <div data-if="showClean" style="display:contents">
 <label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">서비스 종류
@@ -526,7 +527,7 @@ class DCLogic { constructor(props){ this.props = props || {}; } setState(p){ Obj
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', modelName: '', eduCourse: '원데이 체험 · 기초 과정', eduSchedule: '협의', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
+this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', modelName: '', errorCode: '', eduCourse: '원데이 체험 · 기초 과정', eduSchedule: '협의', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
 }
 renderVals() {
 const st = this.state;
@@ -553,6 +554,7 @@ const lines = isEdu ? [
 '연락처: ' + st.phone,
 '서비스 종류: ' + (isAS ? 'AS - ' + st.acType + ' 에어컨 / 증상: ' + st.symptom : st.type) + ' ' + st.count,
 ...(isAS ? ['모델명: ' + (st.modelName.trim() || '미입력')] : []),
+...(isAS ? ['에러코드: ' + (st.errorCode.trim() || '미입력')] : []),
 '예상 금액: ' + priceText,
 '희망 날짜: ' + (st.date || '협의'),
 '희망 시간: ' + st.time,
@@ -607,6 +609,7 @@ setEduSchedule: (e) => this.setState({ eduSchedule: e.target.value, done: false 
 setAcType: (e) => this.setState({ acType: e.target.value, done: false }),
 setSymptom: (e) => this.setState({ symptom: e.target.value, done: false }),
 setModelName: (e) => this.setState({ modelName: e.target.value, done: false }),
+setErrorCode: (e) => this.setState({ errorCode: e.target.value, done: false }),
 setFree: (e) => this.setState({ free: e.target.checked, done: false }),
 setGas: (e) => this.setState({ gas: e.target.checked, done: false }),
 setOutdoor: (e) => this.setState({ outdoor: e.target.value, done: false }),
