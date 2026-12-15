@@ -484,6 +484,18 @@ html{scroll-behavior:smooth}
 <option value="저녁">저녁</option>
 </select></label>
 </div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">매트리스 사용 기간
+<select data-on-change="setMYears" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
+<option value="">선택 안 함</option>
+<option value="1년 미만">1년 미만</option>
+<option value="1~3년">1~3년</option>
+<option value="3~5년">3~5년</option>
+<option value="5년 이상">5년 이상</option>
+<option value="잘 모름">잘 모름</option>
+</select></label>
+<label style="flex:1 1 240px;display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">매트리스 브랜드 (선택)<input type="text" placeholder="예) 시몬스, 에이스, 템퍼, 코웨이 등" data-on-input="setMBrand" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
+</div>
 <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">요청사항<input type="text" placeholder="궁금한 점이 있으면 적어주세요" data-on-input="setMMemo" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px"></label>
 <div data-if="mShowError" style="display:none">
 <p style="margin:0;font-size:15px;font-weight:700;color:#B42318">이름과 연락처를 입력해 주세요.</p>
@@ -527,7 +539,7 @@ class DCLogic { constructor(props){ this.props = props || {}; } setState(p){ Obj
 class Component extends DCLogic {
 constructor(props) {
 super(props);
-this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', modelName: '', errorCode: '', eduCourse: '원데이 체험 · 기초 과정', eduSchedule: '협의', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
+this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스탠드', symptom: '냉매 충전', modelName: '', errorCode: '', eduCourse: '원데이 체험 · 기초 과정', eduSchedule: '협의', type: '스탠드', count: '1대', date: '', time: '상관없음', memo: '', outdoor: '실내 베란다', free: false, gas: false, photos: [], odPhotos: [], mName: '', mPhone: '', mArea: '', mTime: '상관없음', mYears: '', mBrand: '', mMemo: '', mError: false, mDone: false, mCopied: false, error: false, done: false, copied: false };
 }
 renderVals() {
 const st = this.state;
@@ -540,7 +552,7 @@ const isDryer = isClean && (st.type === '건조기' || st.type === '드럼세탁
 const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
 const isGas = isAS && st.symptom === '냉매 충전';
 const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? (st.type === '에어컨 무상철거' ? '무료 (무상철거)' : '무료 (1회 무상체험)') : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
-const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '주소: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '요청사항: ' + (st.mMemo || '없음')].join('\n');
+const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '주소: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '매트리스 사용 기간: ' + (st.mYears || '미입력'), '매트리스 브랜드: ' + (st.mBrand.trim() || '미입력'), '요청사항: ' + (st.mMemo || '없음')].join('\n');
 const lines = isEdu ? [
 '[가전세척 교육 상담 요청]',
 '이름: ' + st.name,
@@ -576,6 +588,8 @@ setMName: (e) => this.setState({ mName: e.target.value, mDone: false }),
 setMPhone: (e) => this.setState({ mPhone: e.target.value, mDone: false }),
 setMArea: (e) => this.setState({ mArea: e.target.value, mDone: false }),
 setMTime: (e) => this.setState({ mTime: e.target.value, mDone: false }),
+setMYears: (e) => this.setState({ mYears: e.target.value, mDone: false }),
+setMBrand: (e) => this.setState({ mBrand: e.target.value, mDone: false }),
 setMMemo: (e) => this.setState({ mMemo: e.target.value, mDone: false }),
 mSubmit: () => {
 const ok = st.mName.trim() !== '' && st.mPhone.trim() !== '';
