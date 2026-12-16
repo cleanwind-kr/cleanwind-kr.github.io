@@ -170,6 +170,14 @@
     }
     .btn-primary { background: var(--teal); color: #FFFFFF; }
     .btn-kakao { background: var(--kakao); color: #191919; }
+    /* 카카오톡 상담 버튼: 좁은 모바일 폭에서도 글자가 두 줄로 넘어가지 않게 */
+    .btn-kakao.btn-lg {
+      font-size: clamp(11px, 4.1vw, 16px);
+      letter-spacing: -0.3px;
+      gap: clamp(4px, 1.6vw, 6px);
+      padding: 16px clamp(6px, 2.6vw, 10px);
+      white-space: nowrap;
+    }
     /* 보조 행동 */
     .btn-outline {
       background: #F4FAFC;
