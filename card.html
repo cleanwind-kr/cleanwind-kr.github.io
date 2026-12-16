@@ -185,10 +185,46 @@
       color: #BE123C;
       border: 1.5px solid #FECDD3;
     }
+    /* 매트리스케어 무료체험: 전화·카톡 다음으로 가장 눈에 띄는 강조 CTA */
     .btn-mattress {
-      background: #E0F2FE;
-      color: #0369A1;
-      border: 1.5px solid #BAE6FD;
+      position: relative;
+      grid-column: 1 / -1;
+      overflow: hidden;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      min-height: 64px;
+      padding: 15px 16px;
+      color: #FFFFFF;
+      background: linear-gradient(120deg, #2563EB 0%, #4F46E5 52%, #7C3AED 100%);
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      border-radius: 18px;
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30), 0 1px 0 rgba(255, 255, 255, 0.45) inset;
+      margin-top: 2px;
+      animation: mtGlow 3.4s ease-in-out infinite;
+    }
+    .btn-mattress::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+      animation: mtShine 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes mtGlow {
+      0%, 100% { box-shadow: 0 10px 22px rgba(79, 70, 229, 0.30), 0 1px 0 rgba(255, 255, 255, 0.45) inset; }
+      50% { box-shadow: 0 14px 30px rgba(124, 58, 237, 0.48), 0 1px 0 rgba(255, 255, 255, 0.55) inset; }
+    }
+    @keyframes mtShine {
+      0%, 72% { left: -60%; }
+      100% { left: 135%; }
+    }
+    .btn-mattress .mt-arrow { font-size: 19px; font-weight: 900; }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-mattress, .btn-mattress::after { animation: none; }
     }
     .btn-save {
       background: #FFFFFF;
@@ -308,9 +344,10 @@
           <a href="tel:01041175900" class="btn btn-lg btn-primary"><span aria-hidden="true">📞</span> 전화 걸기</a>
           <a href="https://open.kakao.com/o/gw0HeZFh" target="_blank" rel="noopener" class="btn btn-lg btn-kakao"><span aria-hidden="true">💬</span> 카카오톡 상담 · 예약 시 1만원 할인</a>
 
+          <a href="https://cleanwind-kr.github.io/#mattress" class="btn btn-mattress"><span aria-hidden="true">🛏️</span> 매트리스케어 무료체험 신청하기 <span class="mt-arrow" aria-hidden="true">›</span></a>
+
           <a href="https://cleanwind-kr.github.io/#contact" class="btn btn-web full"><span aria-hidden="true">❄️</span> 에어컨 세척 예약 바로가기</a>
           <a href="https://cleanwind-kr.github.io/?mode=as#contact" class="btn btn-as full"><span aria-hidden="true">🔧</span> 에어컨 A/S 예약 바로가기</a>
-          <a href="https://cleanwind-kr.github.io/#mattress" class="btn btn-mattress full"><span aria-hidden="true">🛏️</span> 매트리스케어 무료체험 신청하기</a>
 
           <a href="sms:01041175900" class="btn btn-outline"><span aria-hidden="true">✉️</span> 문자 보내기</a>
           <a href="cleanwind.vcf" download="깨끗한바람_임근수.vcf" type="text/vcard" class="btn btn-save"><span aria-hidden="true">📇</span> 연락처 저장</a>
