@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>매트리스 케어 고객 설문 | 깨끗한 바람 (에어컨의 모든 것)</title>
+<meta name="description" content="깨끗한 바람 매트리스 케어를 이용해 주신 고객님 설문. 좋았던 점과 불편한 점을 1분 안에 골라 주시면 서비스 개선에 큰 도움이 됩니다." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#0A6E8A" />
+<link rel="canonical" href="https://cleanwind-kr.github.io/survey.html" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230A6E8A'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M14 24h24a6 6 0 1 0-6-6'/%3E%3Cpath d='M14 34h32a6 6 0 1 1-6 6'/%3E%3Cpath d='M14 44h14'/%3E%3C/g%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="깨끗한바람 (에어컨의 모든것)" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="매트리스 케어 고객 설문 | 깨끗한 바람" />
+<meta property="og:description" content="불편했던 점 1분만 들려주세요. 매트리스 케어 서비스 개선에 쓰겠습니다." />
+<meta property="og:url" content="https://cleanwind-kr.github.io/survey.html" />
+<meta property="og:image" content="https://cleanwind-kr.github.io/og-image.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal: #0A6E8A;
+    --teal-deep: #075368;
+    --dark: #0B2A36;
+    --muted: #4C6C79;
+    --bg: #F2F8FA;
+    --surface: #FFFFFF;
+    --border: #CBE3EC;
+    --soft: #F4FAFC;
+    --focus: #F59E0B;
+    --bar-h: 132px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 14px 14px calc(var(--bar-h) + 28px + env(safe-area-inset-bottom));
+    word-break: keep-all;
+    line-height: 1.5;
+  }
+  a { color: var(--teal); }
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .wrap { width: 100%; max-width: 460px; }
+
+  /* 상단 */
+  .hero {
+    background: linear-gradient(145deg, #0A6E8A 0%, #075368 58%, #06485A 100%);
+    color: #FFFFFF;
+    border-radius: 26px 26px 0 0;
+    padding: 26px 22px 24px;
+    text-align: center;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #D6F0F8;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .brand svg { flex: 0 0 auto; }
+  .hero h1 {
+    margin: 14px 0 6px;
+    font-size: 27px;
+    line-height: 1.3;
+    font-weight: 900;
+    letter-spacing: -0.6px;
+  }
+  .hero p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #E3F3F8;
+  }
+  .hero .home-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* 본문 카드 */
+  .sheet {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 0;
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 14px 36px rgba(10, 110, 138, 0.12);
+    overflow: hidden;
+  }
+  .intro { padding: 20px 20px 4px; }
+  .intro .hello {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1.45;
+  }
+  .intro .desc {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .intro .chips-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 0;
+  }
+  .intro .chips-note span {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--teal);
+    background: var(--soft);
+    border: 1px solid #DCEBF1;
+    border-radius: 999px;
+    padding: 5px 10px;
+  }
+  .name-field { margin: 16px 0 4px; }
+  .name-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .name-field input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--dark);
+    background: var(--soft);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+  }
+  .name-field input::placeholder { color: #8AA3AE; }
+
+  /* 섹션 */
+  .sec { padding: 8px 16px 4px; }
+  .sec + .sec { border-top: 10px solid var(--soft); }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 4px 10px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+  }
+  .sec-head .ico { font-size: 20px; line-height: 1; }
+  .sec-head .count {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--muted);
+    background: var(--soft);
+    border: 1px solid #E1EEF3;
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+
+  /* 질문 카드 */
+  .q {
+    background: #FBFDFE;
+    border: 1px solid #E4F0F5;
+    border-radius: 18px;
+    padding: 15px 14px 14px;
+    margin: 0 0 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .q.answered {
+    border-color: #9CCBDA;
+    box-shadow: 0 0 0 3px rgba(10, 110, 138, 0.07);
+    background: #FFFFFF;
+  }
+  .q-head { display: flex; gap: 9px; align-items: flex-start; }
+  .q-no {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .q h3 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.2px;
+  }
+  .q-hint {
+    margin: 5px 0 0 33px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7C98A4;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 0 0;
+  }
+  .chip {
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #29505E;
+    background: #FFFFFF;
+    border: 1.5px solid #CFE5ED;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 9px 15px;
+    cursor: pointer;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip[aria-pressed="true"] {
+    color: #FFFFFF;
+    background: var(--teal);
+    border-color: var(--teal);
+    box-shadow: 0 4px 12px rgba(10, 110, 138, 0.24);
+  }
+  .chip[aria-pressed="true"]::before {
+    content: "✓ ";
+    font-weight: 900;
+  }
+  .memo-wrap { margin: 11px 0 0 0; }
+  .memo-wrap label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .memo-wrap input,
+  .memo-wrap textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--dark);
+    background: #FFFFFF;
+    border: 1.5px solid #CFE5ED;
+    border-radius: 12px;
+    padding: 11px 12px;
+    resize: vertical;
+  }
+  .memo-wrap input { min-height: 44px; }
+  .memo-wrap textarea { min-height: 64px; }
+  .memo-wrap input::placeholder,
+  .memo-wrap textarea::placeholder { color: #93ABB6; font-size: 14px; }
+
+  /* 보내기 영역 */
+  .send-area { padding: 20px 16px 22px; border-top: 10px solid var(--soft); }
+  .send-note {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+    text-align: center;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -0.3px;
+    min-height: 58px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 0;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.1s ease, box-shadow 0.15s ease;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-send {
+    color: #FFFFFF;
+    background: linear-gradient(120deg, #0A6E8A 0%, #0F766E 100%);
+    box-shadow: 0 10px 22px rgba(10, 110, 138, 0.28);
+  }
+  .btn-copy {
+    margin-top: 10px;
+    font-size: 15.5px;
+    min-height: 50px;
+    color: var(--teal);
+    background: var(--soft);
+    border: 1.5px solid var(--border);
+  }
+  .preview {
+    margin: 14px 0 0;
+    border: 1px dashed #C6DFE8;
+    border-radius: 14px;
+    background: #FBFDFE;
+    padding: 0;
+  }
+  .preview summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--muted);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .preview summary::-webkit-details-marker { display: none; }
+  .preview summary::after { content: "▾"; margin-left: auto; font-size: 12px; }
+  .preview[open] summary::after { content: "▴"; }
+  .preview pre {
+    margin: 0;
+    padding: 0 14px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #294B58;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .privacy {
+    margin: 14px 2px 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #7C98A4;
+    text-align: center;
+  }
+
+  /* 하단 */
+  .foot {
+    text-align: center;
+    padding: 18px 8px 6px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .foot a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--border);
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .foot .tel { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  .foot .tel a { color: var(--teal); background: none; border: 0; padding: 0; min-height: 0; text-decoration: underline; }
+
+  /* 하단 고정 바 */
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.97);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -6px 20px rgba(10, 110, 138, 0.12);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 436px;
+    margin-bottom: 7px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: #E2EFF4;
+    overflow: hidden;
+  }
+  .progress-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0A6E8A, #0F766E);
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .bar-btns {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 436px;
+  }
+  .bar-btns .btn { min-height: 50px; font-size: 15px; border-radius: 14px; }
+  .bar-btns .btn-send { flex: 1.35; box-shadow: 0 6px 16px rgba(10, 110, 138, 0.24); }
+  .bar-btns .btn-copy { flex: 1; margin-top: 0; font-size: 14px; background: #FFFFFF; }
+
+  /* 토스트 */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--bar-h) + 18px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    z-index: 40;
+    max-width: min(420px, calc(100vw - 32px));
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: rgba(11, 42, 54, 0.95);
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="brand">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h16a3 3 0 1 1-3 3"/><path d="M3 16h8a3 3 0 1 1-3 3"/></svg>
+      깨끗한 바람 (에어컨의 모든 것)
+    </div>
+    <h1>매트리스 케어 고객 설문</h1>
+    <p>1분이면 끝나요. 골라 주시기만 해도 됩니다.</p>
+    <a class="home-top" href="https://cleanwind-kr.github.io/"><span aria-hidden="true">←</span> 홈페이지로 돌아가기</a>
+  </header>
+
+  <main class="sheet">
+
+    <section class="intro">
+      <p class="hello">고객님, 매트리스 케어를 이용해 주셔서 감사합니다.</p>
+      <p class="desc">좋았던 점과 불편했던 점을 솔직하게 남겨 주시면 다음 고객님께 더 나은 서비스로 보답하겠습니다. 타이핑 없이 <strong>눌러서 고르기</strong>만 하셔도 됩니다.</p>
+      <div class="chips-note">
+        <span>👆 눌러서 선택</span>
+        <span>복수 선택 가능</span>
+        <span>약 1분</span>
+      </div>
+      <div class="name-field">
+        <label for="customerName">성함 (선택 · 적어 주시면 더 정확히 기억하겠습니다)</label>
+        <input id="customerName" type="text" inputmode="text" autocomplete="name" placeholder="예: 김민수" maxlength="20" />
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="goodTitle">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">👍</span>
+        <h2 id="goodTitle">사용하시면서 좋았던 점</h2>
+        <span class="count">1~5</span>
+      </div>
+      <div id="listGood"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="badTitle">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">🤔</span>
+        <h2 id="badTitle">불편하거나 아쉬운 점</h2>
+        <span class="count">6~10</span>
+      </div>
+      <div id="listBad"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="endTitle">
+      <div class="sec-head">
+        <span class="ico" aria-hidden="true">💬</span>
+        <h2 id="endTitle">마지막으로</h2>
+        <span class="count">11</span>
+      </div>
+      <div id="listEnd"></div>
+    </section>
+
+    <section class="send-area" aria-labelledby="sendTitle">
+      <h2 id="sendTitle" style="margin:0 0 10px;font-size:16px;font-weight:900;text-align:center">설문 마치고 보내기</h2>
+      <p class="send-note">아래 버튼을 누르면 응답 내용이 정리된 문자로 바로 연결됩니다.<br />보내기만 눌러 주시면 됩니다.</p>
+      <a id="sendBtn" class="btn btn-send" href="sms:01041175900"><span aria-hidden="true">✉️</span> 설문 결과 문자로 보내기</a>
+      <button id="copyBtn" class="btn btn-copy" type="button"><span aria-hidden="true">📋</span> 응답 내용 복사하기</button>
+      <details class="preview">
+        <summary>보낼 내용 미리보기</summary>
+        <pre id="previewText">아직 선택한 항목이 없습니다.</pre>
+      </details>
+      <p class="privacy">보내주신 내용은 매트리스 케어 서비스 개선 목적으로만 사용합니다.</p>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <a href="https://cleanwind-kr.github.io/"><span aria-hidden="true">🏠</span>&nbsp;깨끗한 바람 홈페이지</a>
+    <div class="tel">문의 <a href="tel:01041175900">010-4117-5900</a> · 24시간 상담</div>
+  </footer>
+
+</div>
+
+<div class="sticky-bar">
+  <div class="progress-row">
+    <div class="progress-track" role="progressbar" aria-label="설문 진행률" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0">
+      <span class="progress-fill" id="progressFill"></span>
+    </div>
+    <span class="progress-text" id="progressText">답변 0 / 11</span>
+  </div>
+  <div class="bar-btns">
+    <a id="sendBtnBar" class="btn btn-send" href="sms:01041175900">문자로 보내기</a>
+    <button id="copyBtnBar" class="btn btn-copy" type="button">복사하기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var PHONE = '01041175900';
+
+  var SURVEY = [
+    {
+      id: 'q1', no: 1, group: 'good', type: 'multi', short: '좋았던 점',
+      title: '지금 쓰시는 매트리스를 고르실 때 가장 마음에 들었던 점은 무엇이었나요?',
+      hint: '여러 개 선택 가능',
+      options: ['쿠션감·푹신함', '허리 지지력', '브랜드 신뢰', '가격·가성비', '디자인·크기']
+    },
+    {
+      id: 'q2', no: 2, group: 'good', type: 'single', short: '몸 받침 느낌',
+      title: '자고 일어났을 때 허리나 어깨, 몸을 받쳐 주는 느낌은 어떠신가요?',
+      options: ['매우 만족', '괜찮음', '보통', '아쉬움']
+    },
+    {
+      id: 'q3', no: 3, group: 'good', type: 'multi', short: '편했던 점(뒤척임·소리)',
+      hint: '여러 개 선택 가능',
+      exclusive: ['둘 다 좋음', '해당 없음'],
+      title: '옆 사람 움직임이나 뒤척임, 스프링 소리 같은 부분에서 편하다고 느끼신 점이 있나요?',
+      options: ['흔들림 적음', '조용함', '둘 다 좋음', '해당 없음']
+    },
+    {
+      id: 'q4', no: 4, group: 'good', type: 'single', short: '통풍·온도감',
+      title: '사계절 쓰시면서 통풍이나 온도감, 포근함 같은 수면 환경은 만족스러우신가요?',
+      options: ['매우 쾌적', '무난함', '계절 따라 조금 다름']
+    },
+    {
+      id: 'q5', no: 5, group: 'good', type: 'single', short: '가격·브랜드 만족',
+      title: '쓰신 기간에 비해 가격 대비 만족도나 브랜드 신뢰감은 어떤 편인가요?',
+      options: ['가격 이상으로 만족', '적당함', '조금 아쉬움']
+    },
+    {
+      id: 'q6', no: 6, group: 'bad', type: 'multi', short: '꺼짐·뻐근함',
+      hint: '여러 개 선택 가능',
+      exclusive: ['없음'],
+      title: '오래 쓰시면서 특정 부분이 꺼지거나 자고 일어나면 뻐근한 곳이 생기지는 않으셨나요?',
+      options: ['없음', '약간 꺼짐·배김 있음', '허리·어깨가 뻐근함']
+    },
+    {
+      id: 'q7', no: 7, group: 'bad', type: 'single', short: '위생·청소',
+      title: '땀·각질·먼지·진드기·냄새처럼 위생 관리나 청소가 어렵다고 느끼신 적이 있나요?',
+      options: ['관리가 제일 어려움', '가끔 신경 쓰임', '큰 불편 없음']
+    },
+    {
+      id: 'q8', no: 8, group: 'bad', type: 'multi', short: '계절 불편',
+      hint: '여러 개 선택 가능',
+      exclusive: ['불편 없음'],
+      title: '여름에 덥거나 겨울에 춥다든지, 계절에 따라 불편했던 점이 있으셨나요?',
+      options: ['여름에 더움', '겨울에 차가움', '불편 없음']
+    },
+    {
+      id: 'q9', no: 9, group: 'bad', type: 'single', short: '무게·크기',
+      title: '매트리스가 너무 무겁거나 커서 시트 갈기·이동·바닥 청소가 번거로우셨던 적은 없나요?',
+      options: ['무거워서 버거움', '조금 번거로움', '괜찮음']
+    },
+    {
+      id: 'q10', no: 10, group: 'bad', type: 'multi', short: '다음에 바라는 점',
+      hint: '여러 개 선택 + 직접 입력',
+      title: '“다음에 바꾼다면 이 점만은 꼭 달라졌으면 좋겠다” 싶은 아쉬운 부분 한 가지',
+      options: ['단단함·지지력', '위생·세척 관리', '통풍·온도', '가격', '가벼운 이동성'],
+      memo: { label: '직접 입력 (선택)', placeholder: '예: 가운데가 너무 꺼져요', type: 'input' }
+    },
+    {
+      id: 'q11', no: 11, group: 'end', type: 'single', short: '지인 추천 의향',
+      title: '주변에 매트리스 고민하는 가족이나 지인이 있다면 지금 쓰시는 매트리스를 추천해 주실 의향이 있으신가요?',
+      options: ['적극 추천', '물어보면 추천', '잘 모르겠음', '추천 어려움'],
+      memo: { label: '한 말씀 (선택)', placeholder: '하고 싶으신 말씀을 편하게 적어 주세요', type: 'textarea' }
+    }
+  ];
+
+  var byId = {};
+  SURVEY.forEach(function (q) { byId[q.id] = q; });
+
+  var answers = {}; // id -> array of selected option strings
+  var memos = {};   // id -> string
+
+  /* ---------- 렌더 ---------- */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function questionHtml(q) {
+    var chips = q.options.map(function (opt) {
+      return '<button type="button" class="chip" data-q="' + q.id + '" data-v="' + esc(opt) + '" aria-pressed="false">' + esc(opt) + '</button>';
+    }).join('');
+
+    var memo = '';
+    if (q.memo) {
+      var mid = q.id + 'Memo';
+      if (q.memo.type === 'textarea') {
+        memo = '<div class="memo-wrap"><label for="' + mid + '">' + esc(q.memo.label) + '</label>' +
+          '<textarea id="' + mid + '" data-memo="' + q.id + '" rows="2" maxlength="300" placeholder="' + esc(q.memo.placeholder) + '"></textarea></div>';
+      } else {
+        memo = '<div class="memo-wrap"><label for="' + mid + '">' + esc(q.memo.label) + '</label>' +
+          '<input id="' + mid + '" type="text" data-memo="' + q.id + '" maxlength="120" placeholder="' + esc(q.memo.placeholder) + '" /></div>';
+      }
+    }
+
+    return '<article class="q" id="' + q.id + '">' +
+      '<div class="q-head"><span class="q-no" aria-hidden="true">' + q.no + '</span>' +
+      '<h3>' + esc(q.title) + '</h3></div>' +
+      (q.hint ? '<p class="q-hint">' + esc(q.hint) + '</p>' : '') +
+      '<div class="chips" role="group" aria-label="' + esc(q.no + '번 문항 선택') + '">' + chips + '</div>' +
+      memo +
+      '</article>';
+  }
+
+  var groups = { good: [], bad: [], end: [] };
+  SURVEY.forEach(function (q) { groups[q.group].push(questionHtml(q)); });
+  document.getElementById('listGood').innerHTML = groups.good.join('');
+  document.getElementById('listBad').innerHTML = groups.bad.join('');
+  document.getElementById('listEnd').innerHTML = groups.end.join('');
+
+  /* ---------- 선택 처리 ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-q');
+    var value = btn.getAttribute('data-v');
+    var q = byId[id];
+    if (!q) return;
+
+    var sel = answers[id] ? answers[id].slice() : [];
+    var exclusive = q.exclusive || [];
+
+    if (q.type === 'single') {
+      sel = (sel.indexOf(value) >= 0) ? [] : [value];
+    } else if (sel.indexOf(value) >= 0) {
+      sel = sel.filter(function (v) { return v !== value; });
+    } else if (exclusive.indexOf(value) >= 0) {
+      sel = [value];
+    } else {
+      sel = sel.filter(function (v) { return exclusive.indexOf(v) < 0; });
+      sel.push(value);
+    }
+    answers[id] = sel;
+    syncQuestion(q);
+    update();
+  });
+
+  function syncQuestion(q) {
+    var sel = answers[q.id] || [];
+    var chips = document.querySelectorAll('.chip[data-q="' + q.id + '"]');
+    for (var i = 0; i < chips.length; i++) {
+      var on = sel.indexOf(chips[i].getAttribute('data-v')) >= 0;
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var card = document.getElementById(q.id);
+    if (card) card.classList.toggle('answered', sel.length > 0 || !!(memos[q.id] && memos[q.id].trim()));
+  }
+
+  document.addEventListener('input', function (e) {
+    var el = e.target;
+    if (!el || !el.getAttribute) return;
+    var id = el.getAttribute('data-memo');
+    if (id) {
+      memos[id] = el.value;
+      syncQuestion(byId[id]);
+      update();
+    } else if (el.id === 'customerName') {
+      update();
+    }
+  });
+
+  /* ---------- 진행률 ---------- */
+  function answeredCount() {
+    var n = 0;
+    SURVEY.forEach(function (q) {
+      if ((answers[q.id] && answers[q.id].length) || (memos[q.id] && memos[q.id].trim())) n++;
+    });
+    return n;
+  }
+
+  function update() {
+    var n = answeredCount();
+    var total = SURVEY.length;
+    document.getElementById('progressFill').style.width = Math.round((n / total) * 100) + '%';
+    document.getElementById('progressText').textContent = '답변 ' + n + ' / ' + total;
+    var bar = document.querySelector('.progress-track');
+    if (bar) bar.setAttribute('aria-valuenow', String(n));
+
+    var summary = buildSummary();
+    document.getElementById('previewText').textContent = n === 0 ? '아직 선택한 항목이 없습니다.' : summary;
+    refreshHrefs();
+  }
+
+  /* ---------- 요약문 ---------- */
+  function buildSummary() {
+    var nameEl = document.getElementById('customerName');
+    var name = nameEl ? nameEl.value.trim() : '';
+    var lines = [];
+    lines.push('깨끗한 바람 · 매트리스 케어 설문');
+    if (name) lines.push('성함: ' + name);
+    lines.push('');
+
+    SURVEY.forEach(function (q) {
+      var sel = answers[q.id] || [];
+      var memo = (memos[q.id] || '').trim();
+      if (!sel.length && !memo) return;
+      var parts = [];
+      if (sel.length) parts.push(sel.join(', '));
+      if (memo) parts.push('메모: ' + memo);
+      lines.push(q.no + '. ' + q.short + ': ' + parts.join(' / '));
+    });
+
+    if (lines.length <= 3) {
+      lines.push('(아직 선택한 항목이 없습니다)');
+    }
+    lines.push('');
+    lines.push('감사합니다. - 깨끗한 바람 (에어컨의 모든 것)');
+    return lines.join('\n');
+  }
+
+  /* ---------- 문자 / 복사 ---------- */
+  function smsHref() {
+    return 'sms:' + PHONE + '?body=' + encodeURIComponent(buildSummary());
+  }
+
+  function refreshHrefs() {
+    var href = smsHref();
+    document.getElementById('sendBtn').setAttribute('href', href);
+    document.getElementById('sendBtnBar').setAttribute('href', href);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function copySummary() {
+    var text = buildSummary();
+    if (answeredCount() === 0) {
+      toast('먼저 문항을 하나 이상 선택해 주세요.');
+      return;
+    }
+    var done = function () { toast('응답 내용을 복사했어요.\n문자나 카카오톡에 붙여넣어 주세요.'); };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    if (ok) {
+      done();
+    } else {
+      window.prompt('아래 내용을 길게 눌러 전체 선택한 뒤 복사해 주세요.', text);
+    }
+  }
+
+  ['sendBtn', 'sendBtnBar'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', function (e) {
+      if (answeredCount() === 0) {
+        e.preventDefault();
+        toast('먼저 문항을 하나 이상 선택해 주세요.');
+        return;
+      }
+      refreshHrefs();
+      toast('문자 앱이 열리면 그대로 보내 주세요.');
+    });
+  });
+
+  ['copyBtn', 'copyBtnBar'].forEach(function (id) {
+    document.getElementById(id).addEventListener('click', copySummary);
+  });
+
+  // 복사 버튼은 폼 제출/스크롤 없이 동작
+  document.querySelectorAll('button').forEach(function (b) { b.setAttribute('type', 'button'); });
+
+  update();
+  refreshHrefs();
+})();
+</script>
+</body>
+</html>
