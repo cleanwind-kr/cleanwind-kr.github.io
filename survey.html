@@ -662,10 +662,10 @@
       var mid = q.id + 'Memo';
       if (q.memo.type === 'textarea') {
         memo = '<div class="memo-wrap"><label for="' + mid + '">' + esc(q.memo.label) + '</label>' +
-          '<textarea id="' + mid + '" data-memo="' + q.id + '" rows="2" maxlength="300" placeholder="' + esc(q.memo.placeholder) + '"></textarea></div>';
+          '<textarea id="' + mid + '" data-memo="' + q.id + '" rows="2" maxlength="160" placeholder="' + esc(q.memo.placeholder) + '"></textarea></div>';
       } else {
         memo = '<div class="memo-wrap"><label for="' + mid + '">' + esc(q.memo.label) + '</label>' +
-          '<input id="' + mid + '" type="text" data-memo="' + q.id + '" maxlength="120" placeholder="' + esc(q.memo.placeholder) + '" /></div>';
+          '<input id="' + mid + '" type="text" data-memo="' + q.id + '" maxlength="60" placeholder="' + esc(q.memo.placeholder) + '" /></div>';
       }
     }
 
@@ -768,7 +768,7 @@
 
     SURVEY.forEach(function (q) {
       var sel = answers[q.id] || [];
-      var memo = (memos[q.id] || '').trim();
+      var memo = (memos[q.id] || '').replace(/\s+/g, ' ').trim();
       if (!sel.length && !memo) return;
       var parts = [];
       if (sel.length) parts.push(sel.join(', '));
