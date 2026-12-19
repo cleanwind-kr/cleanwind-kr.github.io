@@ -61,7 +61,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "에어컨 완전 분해 세척",
-          "description": "벽걸이·스탠드·투인원·천장형(시스템) 에어컨을 완전 분해해 고압 세척하고 건조·조립 후 작동까지 확인합니다."
+          "description": "벽걸이·스탠드·투인원·천장형(시스템) 에어컨을 완전 분해해 고압 세척하고 건조·조립 후 작동까지 확인합니다. 벽걸이 100,000원, 스탠드 150,000원, 투인원 220,000원, 천장형 시스템 1way 120,000원·4way 150,000원."
         }
       },
       {
@@ -85,7 +85,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "세탁기 분해 세척",
-          "description": "통돌이·드럼 세탁기, 건조기, 공기청정기를 분해해 세척합니다."
+          "description": "통돌이·드럼 세탁기, 건조기, 공기청정기를 분해해 세척합니다. 통돌이 세탁기 120,000원, 드럼 세탁기 1단 180,000원·2단 220,000원."
         }
       },
       {
@@ -93,7 +93,7 @@
         "itemOffered": {
           "@type": "Service",
           "name": "매트리스 케어 무상체험",
-          "description": "매트리스케어 1회 무상체험 신청을 받으며, 코웨이 BEREX 매트리스 렌탈 상담도 안내합니다."
+          "description": "매트리스케어 1회 무상체험(무료) 신청을 받으며, 코웨이 BEREX 매트리스 렌탈 상담도 안내합니다."
         }
       },
       {
@@ -139,10 +139,18 @@
     },
     {
       "@type": "Question",
+      "name": "에어컨·세탁기 세척 비용은 얼마인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "벽걸이 에어컨 100,000원, 스탠드 에어컨 150,000원, 투인원(2in1) 에어컨 220,000원, 천장형 시스템 에어컨 1way 120,000원·4way 150,000원, 통돌이 세탁기 120,000원, 드럼 세탁기 1단 180,000원·2단 220,000원입니다. 에어컨 간단점검과 에어컨 무상철거는 무료, 냉매충전은 150,000원이며, 매트리스케어는 1회 무상체험 무료입니다. 여러 대이거나 여러 종류는 전화·문자 010-4117-5900으로 무료 견적을 안내해 드립니다."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "매트리스케어 무상체험은 어떻게 신청하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "홈페이지의 매트리스케어 무상체험 신청서에 이름, 연락처, 주소, 매트리스 사용 기간과 브랜드(선택)를 적어 문자로 보내시면 확인 후 연락드립니다. 매트리스케어 1회 무상체험이 가능하며, 전화 010-4117-5900으로도 신청할 수 있습니다."
+        "text": "홈페이지의 매트리스케어 무상체험 신청서에 이름, 연락처, 주소, 매트리스 사용 기간과 브랜드(선택)를 적어 문자로 보내시면 확인 후 연락드립니다. 매트리스케어는 1회 무상체험 무료이며, 전화 010-4117-5900으로도 신청할 수 있습니다."
       }
     },
     {
@@ -243,11 +251,17 @@ html{scroll-behavior:smooth}
 </div>
 </div>
 <div style="flex:1 1 280px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
-<h3 style="margin:0;font-size:24px;font-weight:700">시스템 에어컨</h3>
+<h3 style="margin:0;font-size:24px;font-weight:700">천장형 시스템 에어컨</h3>
 <p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">천장형 시스템 에어컨. 설치 환경에 맞춰 작업하며, 대수가 많으면 별도 상담해 드립니다.</p>
-<div style="margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
-<del style="font-size:18px;font-weight:500;color:#5F7A85">150,000원</del>
-<span style="font-size:28px;font-weight:900;color:#0A6E8A">100,000원</span>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700">1way</span>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">120,000원</span>
+</div>
+<span style="font-size:16px;font-weight:700">4way</span>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">150,000원</span>
+</div>
 </div>
 </div>
 <div style="flex:1 1 280px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
@@ -255,17 +269,22 @@ html{scroll-behavior:smooth}
 <p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">세탁기 내부를 분해해 세척합니다.</p>
 <div style="margin-top:auto;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;flex-direction:column;gap:2px">
-<span style="font-size:16px;font-weight:700">드럼세탁기 <span style="font-size:14px;color:#D92D20">2단 (건조기 올려진 경우) +50,000원</span></span>
+<span style="font-size:16px;font-weight:700">드럼세탁기 1단</span>
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
-<del style="font-size:18px;font-weight:500;color:#5F7A85">250,000원</del>
-<span style="font-size:28px;font-weight:900;color:#0A6E8A">200,000원</span>
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">180,000원</span>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:16px;font-weight:700">드럼세탁기 2단 <span style="font-size:14px;color:#D92D20">(건조기 올려진 경우)</span></span>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">220,000원</span>
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:2px">
 <span style="font-size:16px;font-weight:700">통돌이세탁기</span>
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
 <del style="font-size:18px;font-weight:500;color:#5F7A85">150,000원</del>
-<span style="font-size:28px;font-weight:900;color:#0A6E8A">100,000원</span>
+<span style="font-size:28px;font-weight:900;color:#0A6E8A">120,000원</span>
 </div>
 </div>
 </div>
@@ -290,9 +309,9 @@ html{scroll-behavior:smooth}
 </div>
 <div style="flex:1 1 280px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
 <h3 style="margin:0;font-size:24px;font-weight:700">매트리스케어</h3>
-<p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">매트리스를 깨끗하게 관리해 드립니다. 1회 무상체험도 가능합니다.</p>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#35505C">매트리스를 깨끗하게 관리해 드립니다. 1회 무상체험 무료입니다.</p>
 <div style="margin-top:auto;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px">
-<span style="font-size:28px;font-weight:900;color:#0A6E8A">50,000원</span>
+<span style="font-size:24px;font-weight:900;color:#0A6E8A">1회 무상체험 무료</span>
 </div>
 </div>
 <div style="flex:1 1 280px;background:#F4FAFC;border:1px solid #D6E8EE;border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
@@ -480,13 +499,13 @@ html{scroll-behavior:smooth}
 <option value="스탠드">스탠드 에어컨</option>
 <option value="벽걸이">벽걸이 에어컨</option>
 <option value="투인원">투인원 에어컨</option>
-<option value="시스템">시스템 에어컨</option>
+<option value="시스템 1way">천장형 시스템 에어컨 (1way)</option>
+<option value="시스템 4way">천장형 시스템 에어컨 (4way)</option>
 <option value="에어컨 무상철거">에어컨 무상철거</option>
 <option value="드럼세탁기">드럼세탁기</option>
 <option value="통돌이세탁기">통돌이세탁기</option>
 <option value="공기청정기">공기청정기</option>
 <option value="건조기">건조기 청소</option>
-<option value="매트리스케어">매트리스케어</option>
 <option value="매트리스케어 1회 무상체험">매트리스케어 1회 무상체험</option>
 <option value="종류 섞임">여러 종류</option>
 </select></label>
@@ -566,7 +585,7 @@ html{scroll-behavior:smooth}
 <label style="display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:700;color:#0B2A36">설치 단수
 <select data-on-change="setStack" style="width:100%;box-sizing:border-box;height:48px;font-size:16px;font-family:inherit;color:#0B2A36;background:#ffffff;border:1px solid #9CCBDA;border-radius:10px;padding:0 14px">
 <option value="1단">1단 (기본 금액)</option>
-<option value="2단">2단 (건조기 올려진 경우) +50,000원</option>
+<option value="2단">2단 (건조기 올려진 경우 · 드럼세탁기 220,000원 / 건조기 +50,000원)</option>
 </select></label>
 </div>
 </div>
@@ -698,15 +717,16 @@ this.state = { name: '', phone: '', stack: '1단', mode: '세척', acType: '스�
 }
 renderVals() {
 const st = this.state;
-const unit = { '벽걸이': 100000, '스탠드': 150000, '투인원': 220000, '시스템': 100000, '에어컨 무상철거': 0, '에어컨 냉매 충전': 150000, '드럼세탁기': 200000, '통돌이세탁기': 100000, '공기청정기': 100000, '건조기': 150000, '매트리스케어': 50000, '매트리스케어 1회 무상체험': 0 }[st.type];
+const unit = { '벽걸이': 100000, '스탠드': 150000, '투인원': 220000, '시스템 1way': 120000, '시스템 4way': 150000, '에어컨 무상철거': 0, '에어컨 냉매 충전': 150000, '드럼세탁기': 180000, '통돌이세탁기': 120000, '공기청정기': 100000, '건조기': 150000, '매트리스케어': 0, '매트리스케어 1회 무상체험': 0 }[st.type];
 const n = { '1대': 1, '2대': 2, '3대': 3 }[st.count];
 const isAS = st.mode === 'AS';
 const isEdu = st.mode === '교육';
 const isClean = st.mode === '세척';
 const isDryer = isClean && (st.type === '건조기' || st.type === '드럼세탁기');
-const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템', '종류 섞임'].includes(st.type);
+const isAC = isClean && ['벽걸이', '스탠드', '투인원', '시스템 1way', '시스템 4way', '종류 섞임'].includes(st.type);
 const isGas = isAS && st.symptom === '냉매 충전';
-const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? (st.type === '에어컨 무상철거' ? '무료 (무상철거)' : '무료 (1회 무상체험)') : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? 50000 * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
+const stackAdd = st.type === '드럼세탁기' ? 40000 : (st.type === '건조기' ? 50000 : 0);
+const priceText = isAS ? (isGas && n ? (150000 * n).toLocaleString('ko-KR') + '원' : '상담 후 안내') : (unit !== undefined && n) ? (unit === 0 ? (st.type === '에어컨 무상철거' ? '무료 (무상철거)' : '무료 (1회 무상체험)') : (unit * n + (isAC && st.gas ? 150000 : 0) + (isDryer && st.stack === '2단' ? stackAdd * n : 0)).toLocaleString('ko-KR') + '원') : '상담 후 안내';
 const mText = ['[매트리스케어 무상체험 신청]', '이름: ' + st.mName, '연락처: ' + st.mPhone, '주소: ' + (st.mArea || '미입력'), '연락 가능 시간: ' + st.mTime, '매트리스 사용 기간: ' + (st.mYears || '미입력'), '매트리스 브랜드: ' + (st.mBrand.trim() || '미입력'), '요청사항: ' + (st.mMemo || '없음')].join('\n');
 const lines = isEdu ? [
 '[가전세척 교육 상담 요청]',
@@ -726,7 +746,7 @@ const lines = isEdu ? [
 '희망 날짜: ' + (st.date || '협의'),
 '희망 시간: ' + st.time,
 '실외기 위치: ' + (isAC || isGas || isAS ? st.outdoor : '해당 없음'),
-'추가 점검: ' + ([isDryer ? '설치 ' + st.stack + (st.stack === '2단' ? ' (건조기 올려진 경우) +50,000원' : '') : '', isAC && st.free ? '무료 간단 점검' : '', isAC && st.gas ? '냉매 충전' : ''].filter(Boolean).join(', ') || '없음'),
+'추가 점검: ' + ([isDryer ? '설치 ' + st.stack + (st.stack === '2단' ? ' (건조기 올려진 경우) +' + stackAdd.toLocaleString('ko-KR') + '원' : '') : '', isAC && st.free ? '무료 간단 점검' : '', isAC && st.gas ? '냉매 충전' : ''].filter(Boolean).join(', ') || '없음'),
 '위치 사진: ' + (st.photos.length ? st.photos.length + '장 (문자에 함께 첨부할게요)' : '없음'),
 '실외기 위치 사진(냉매 충전·AS): ' + (isGas || isAS || (isAC && st.gas) ? (st.odPhotos.length ? st.odPhotos.length + '장 (문자에 함께 첨부할게요)' : '없음') : '해당 없음'),
 '주소·요청사항: ' + (st.memo || '없음')
