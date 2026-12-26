@@ -28,6 +28,7 @@
     "description": "광주·화순 에어컨 세척, A/S, 가전세척 교육 전문",
     "url": "https://cleanwind-kr.github.io/",
     "telephone": "+82-10-4117-5900",
+    "hasMap": "https://place.map.kakao.com/1305984",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "화순읍 칠충로 116",
@@ -308,6 +309,28 @@
       display: block;
       margin-bottom: 2px;
     }
+    .info-box .map-addr {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: var(--kakao);
+      color: #191919;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .map-btn:active { transform: scale(0.98); }
     .links-row {
       margin-top: 10px;
       display: flex;
@@ -405,7 +428,9 @@
 
         <address class="info-box">
           <strong>광주광역시 · 전남 화순군 전지역</strong>
-          세척교육장: 전남 화순군 화순읍 칠충로 116
+          세척교육장: <a class="map-addr" href="https://place.map.kakao.com/1305984" target="_blank" rel="noopener">전남 화순군 화순읍 칠충로 116</a>
+          <br />
+          <a class="map-btn" href="https://place.map.kakao.com/1305984" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> 카카오맵에서 보기</a>
         </address>
 
         <div class="links-row">
